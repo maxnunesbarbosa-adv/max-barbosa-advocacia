@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Max Barbosa Advocacia — Soluções Jurídicas Modernas</title>
+  <meta name="description" content="Advocacia moderna na Bahia: Penal, Civil, Consumidor, Previdenciário e Família. Atendimento humano e estratégico." />
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3875/3875149.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#0F172A;--accent:#CBA052;--soft:#F8FAFC}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Inter',sans-serif;color:#0f172a;background:#fff}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header.sticky{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #e5e7eb;z-index:20}
+    nav a{color:#334155;text-decoration:none;margin:0 10px}
+    nav a:hover{color:var(--accent)}
+    .btn{display:inline-block;padding:12px 18px;border-radius:14px;font-weight:600;text-decoration:none}
+    .btn-primary{background:#0f172a;color:#fff}
+    .btn-primary:hover{opacity:.9}
+    .btn-ghost{border:1px solid #cbd5e1;color:#0f172a}
+    .btn-ghost:hover{background:#f1f5f9}
+    .hero{background:linear-gradient(180deg,var(--soft),#fff)}
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0}
+    .grid{display:grid;gap:24px}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .card{border:1px solid #e2e8f0;border-radius:18px;padding:20px;background:#fff}
+    .muted{color:#64748b}
+    .accent{color:#CBA052}
+    .section{padding:70px 0}
+    .title{font-size:clamp(24px,3vw,34px);margin:0 0 12px 0}
+    .subtitle{margin:6px 0 24px 0;color:#475569}
+    footer{border-top:1px solid #e2e8f0;padding:28px 0;color:#64748b;text-align:center}
+    .article-item{display:flex;gap:16px;align-items:flex-start}
+    .article-item a{color:#0f172a;text-decoration:none;font-weight:600}
+    .article-item a:hover{color:var(--accent)}
+    .whats{position:fixed;right:18px;bottom:18px;padding:14px;border-radius:999px;background:var(--accent);color:#0f172a;border:none;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+  </style>
+</head>
+<body>
+  <header class="sticky">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:66px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=120&auto=format&fit=crop" alt="Logo" style="width:40px;height:40px;border-radius:10px;border:1px solid #e2e8f0;object-fit:cover">
+        <div>
+          <strong>Max Barbosa Advocacia</strong><br>
+          <span class="muted" style="font-size:12px">Soluções jurídicas modernas</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#atuacao">Áreas</a>
+        <a href="#sobre">Profissional</a>
+        <a href="#artigos">Artigos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero section">
+    <div class="container grid grid-2">
+      <div>
+        <h1>Advocacia <span class="accent">moderna</span> e estratégica para o seu caso</h1>
+        <p class="subtitle">Atuação em Direito Penal, Civil, Consumidor, Previdenciário e Família.</p>
+        <a class="btn btn-primary" href="#contato">Agendar consulta</a>
+        <a class="btn btn-ghost" href="https://wa.me/5573981891881?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank">Falar no WhatsApp</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=900&auto=format&fit=crop" alt="Profissional" style="width:100%;border-radius:16px">
+    </div>
+  </section>
+
+  <section id="artigos" class="section">
+    <div class="container">
+      <h2 class="title">Artigos</h2>
+      <p class="subtitle">Publicações de <a href="https://medium.com/@maxnunesbarbosa" target="_blank">@maxnunesbarbosa</a></p>
+      <div id="lista-artigos"><p>Carregando artigos...</p></div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Max Barbosa Advocacia · Bahia, Brasil</footer>
+
+  <button class="whats" onclick="window.open('https://wa.me/5573981891881?text=Ol%C3%A1!%20Vim%20pelo%20site.','_blank')">💬</button>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    async function carregarArtigos(){
+      const url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://medium.com/feed/@maxnunesbarbosa');
+      try{
+        const r=await fetch(url);const d=await r.json();
+        const c=document.getElementById('lista-artigos');
+        c.innerHTML='';
+        d.items.slice(0,5).forEach(a=>{
+          const el=document.createElement('div');
+          el.className='article-item';
+          el.innerHTML=\`<div><a href="\${a.link}" target="_blank">\${a.title}</a><div class='muted'>\${new Date(a.pubDate).toLocaleDateString('pt-BR')}</div></div>\`;
+          c.appendChild(el);
+        });
+      }catch{document.getElementById('lista-artigos').innerHTML='<p>Não foi possível carregar os artigos agora.</p>';}
+    }
+    carregarArtigos();
+  </script>
+</body>
+</html>
